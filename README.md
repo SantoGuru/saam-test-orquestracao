@@ -19,7 +19,7 @@ Para subir todo o ambiente de desenvolvimento, você só precisa ter o Docker e 
 
 2.  **Navegue até a pasta do projeto:**
     ```bash
-    cd saam-test-orchestration
+    cd saam-test-orquestracao
     ```
 
 3.  **Execute o Docker Compose:**
