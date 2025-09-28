@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Serviço do Front-end
+  frontend:
+    build:
+      # Pede ao Docker para clonar o repositório do seu front-end e construir a imagem
+      # usando o Dockerfile que está lá dentro.
+      context: https://github.com/SantoGuru/saam-test-frontend.git
+    ports:
+      - "5173:80" # Mapeia a porta 80 do contêiner para a porta 5173 da sua máquina
+    depends_on:
+      - backend   # Garante que o front-end só inicie depois que o back-end estiver pronto
+
+  backend:
+    build:
+      # Pede ao Docker para clonar o repositório do seu back-end e construir a imagem
+      context: https://github.com/SantoGuru/saam-test-backend.git
+    ports:
+      - "8080:8080" # Mapeia a porta 8080 do contêiner para a porta 8080 da sua máquina
+    environment:
+      # Configura as variáveis de ambiente para o Spring Boot se conectar ao banco de dados.
+      # Note que usamos 'postgres' como host, que é o nome do serviço do banco de dados abaixo.
+      - spring.datasource.url=jdbc:postgresql://postgres:5432/saamdb
+      - spring.datasource.username=saamuser
+      - spring.datasource.password=saampassword
+    depends_on:
+      - postgres  # Garante que o back-end só inicie depois que o banco de dados estiver pronto
+
+  postgres:
+    image: postgres:15
+    container_name: saam_postgres_db
+    environment:
+      POSTGRES_USER: saamuser
+      POSTGRES_PASSWORD: saampassword
+      POSTGRES_DB: saamdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
